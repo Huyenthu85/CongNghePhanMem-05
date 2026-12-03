@@ -18,7 +18,7 @@ namespace ThuyetMinh.Api.Pages.Payment
             _db = db;
         }
         public long AmountVnd { get; } = 20000;
-        public long GrantedSeconds { get; } = 900;
+        public long GrantedSeconds { get; } = 60;
         public string PublicQrHost => HttpContext.RequestServices.GetRequiredService<IConfiguration>()["Demo:PublicHost"] ?? "";
                 // NGROK-PUBLIC-QR-20261027: DEMO only. Never enable on a production deployment.
         public bool ShowDemoControls => _environment.IsDevelopment() &&

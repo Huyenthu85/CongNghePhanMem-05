@@ -97,7 +97,7 @@ public sealed class DemoQrController : ControllerBase
             .card{border:1px solid #dce6e5;border-radius:18px;padding:28px;box-shadow:0 12px 30px #0000000b}
             h1{font-size:23px}p{line-height:1.7}button{padding:12px 20px;border:0;border-radius:8px;background:#264156;color:white;cursor:pointer}</style>
             </head><body><div class="card"><h1>Thanh toán</h1>
-            <p>Gói 20.000 VNĐ – 900 giây.</p>
+            <p>Gói 20.000 VNĐ – 60 giây.</p>
             <p id="result" role="status">Đã quét QR. Đang xác nhận giao dịch...</p>
             <button id="retry" style="display:none" type="button">Thử lại</button>
             </div><script>
@@ -108,33 +108,33 @@ public sealed class DemoQrController : ControllerBase
             const labels = {
               vi: [
                 'Thanh toán',
-                'Gói 20.000 VNĐ – 900 giây.',
+                'Gói 20.000 VNĐ – 60 giây.',
                 'Đang xác nhận giao dịch...',
-                'Đã xác nhận thanh toán thành công. 900 giây được cộng cho thiết bị hiển thị QR. Bạn có thể đóng trang này.',
+                'Đã xác nhận thanh toán thành công. 60 giây được cộng cho thiết bị hiển thị QR. Bạn có thể đóng trang này.',
                 'Thử lại',
                 'Không thể xác nhận thanh toán.'
               ],
               en: [
                 'Simulated payment',
-                '20,000 VND – 900 seconds. No real money is transferred.',
+                '20,000 VND – 60 seconds. No real money is transferred.',
                 'Confirming DEMO payment...',
-                'DEMO payment confirmed. 900 seconds have been credited to the device displaying the QR code. You may close this page.',
+                'DEMO payment confirmed. 60 seconds have been credited to the device displaying the QR code. You may close this page.',
                 'Try again',
                 'Unable to confirm. The QR code may be invalid, expired or already used.'
               ],
               zh: [
                 '模拟支付',
-                '20,000 越南盾 – 900 秒。不进行真实转账。',
+                '20,000 越南盾 – 60 秒。不进行真实转账。',
                 '正在确认演示支付…',
-                '演示支付已确认。显示二维码的设备已获得 900 秒收听时间。您可以关闭此页面。',
+                '演示支付已确认。显示二维码的设备已获得 60 秒收听时间。您可以关闭此页面。',
                 '重试',
                 '无法确认。二维码可能无效、已过期或已使用。'
               ],
               km: [
                 'ការទូទាត់សាកល្បង',
-                '20,000 ដុងវៀតណាម – 900 វិនាទី។ មិនមានការផ្ទេរប្រាក់ពិតទេ។',
+                '20,000 ដុងវៀតណាម – 60 វិនាទី។ មិនមានការផ្ទេរប្រាក់ពិតទេ។',
                 'កំពុងបញ្ជាក់ការទូទាត់សាកល្បង...',
-                'បានបញ្ជាក់ការទូទាត់សាកល្បងដោយជោគជ័យ។ 900 វិនាទីត្រូវបានបន្ថែមទៅឧបករណ៍ដែលបង្ហាញកូដ QR។ អ្នកអាចបិទទំព័រនេះបាន។',
+                'បានបញ្ជាក់ការទូទាត់សាកល្បងដោយជោគជ័យ។ 60 វិនាទីត្រូវបានបន្ថែមទៅឧបករណ៍ដែលបង្ហាញកូដ QR។ អ្នកអាចបិទទំព័រនេះបាន។',
                 'ព្យាយាមម្តងទៀត',
                 'មិនអាចបញ្ជាក់បានទេ។ កូដ QR អាចមិនត្រឹមត្រូវ ផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។'
               ]

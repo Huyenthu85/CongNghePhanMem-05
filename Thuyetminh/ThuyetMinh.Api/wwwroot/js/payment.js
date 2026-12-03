@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 stopPolling();
                 forgetOrder();
                 updateStatus("paid", "Đã xác nhận QR (DEMO)");
-                say(feedback, "paidFeedback", "Thanh toán đã xác nhận. Thiết bị này được cộng 900 giây và đang mở trang thuyết minh...");
+                say(feedback, "paidFeedback", "Thanh toán đã xác nhận. Thiết bị này được cộng 60 giây và đang mở trang thuyết minh...");
                 window.location.assign("/Narration");
                 return;
             }
@@ -186,10 +186,10 @@ if (url.hostname.toLowerCase() !== publicHost.toLowerCase())
             if (canvas) canvas.hidden = false;
             if (help) {
                 help.hidden = false;
-                say(help, "scanInstruction", "Dùng điện thoại quét để xác nhận thanh toán mô phỏng. Thiết bị đang hiển thị QR sẽ nhận 900 giây.");
+                say(help, "scanInstruction", "Dùng điện thoại quét để xác nhận thanh toán mô phỏng. Thiết bị đang hiển thị QR sẽ nhận 60 giây.");
             }
             say(document.getElementById("qr-heading"), "demoQr", "QR THANH TOÁN (MÔ PHỎNG)");
-            say(document.querySelector(".qr-note"), "creditNote", "900 giây được cộng cho thiết bị hiển thị QR; điện thoại quét chỉ xác nhận thanh toán.");
+            say(document.querySelector(".qr-note"), "creditNote", "60 giây được cộng cho thiết bị hiển thị QR; điện thoại quét chỉ xác nhận thanh toán.");
             say(feedback, "qrReady", "QR đã tạo. Chờ điện thoại xác nhận; thiết bị này sẽ tự mở Narration sau khi thanh toán thành công.");
             updateStatus("waiting", "Chờ quét QR thanh toán");
             void checkOrder();

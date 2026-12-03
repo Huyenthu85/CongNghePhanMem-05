@@ -324,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
     audio.addEventListener("timeupdate", () => {
         if (!sessionId || state !== "playing") return;
         sampleProgress();
-        if (renderProgress() === 0) requestFinish("Đã hết thời lượng nghe.",'exhausted');
+        renderProgress(); // Backend heartbeat confirms zero balance and redirects.
     });
     audio.addEventListener("pause", () => {
         if (state !== "playing" || !sessionId || audio.ended) return;

@@ -11,7 +11,7 @@ public interface IPaymentService
 public class PaymentService : IPaymentService
 {
     private const long AmountVnd = 20000;
-    private const long GrantedSeconds = 900;
+    private const long GrantedSeconds = 60;
     private readonly IPaymentOrderRepository _repository;
     public PaymentService(IPaymentOrderRepository repository)
     {
