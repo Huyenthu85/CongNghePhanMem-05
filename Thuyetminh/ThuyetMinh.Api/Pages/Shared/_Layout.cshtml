@@ -1,3 +1,4 @@
+@inject ThuyetMinh.Data.AppDbContext PasswordReminderDb
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -41,7 +42,57 @@
     </header>
     
     <main>
+
+        @if (User.Identity?.IsAuthenticated == true &&
+            long.TryParse(User.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value,
+                out var reminderId))
+        {
+            var account = await PasswordReminderDb.Users.FindAsync(reminderId);
+
+            if (account != null && account.Active)
+            {
+                var due = account.PasswordChangedAt == null ||
+                    account.PasswordChangedAt.Value <= DateTime.UtcNow.AddDays(-1);
+
+                <div id="password-reminder"
+                     role="alert"
+                     style="background:#fff3cd;color:#664d03;
+                            padding:16px;margin:15px 0;
+                            border:1px solid #ffda6a;border-radius:8px;"
+                     hidden="@(!due)">
+                    <strong>Thông báo bảo mật:</strong>
+                    Bạn đã không thay đổi mật khẩu trong vòng 24 giờ.
+                    Vui lòng cập nhật mật khẩu để bảo vệ tài khoản.
+                    <a href="/ChangePassword"
+                       style="font-weight:bold;color:#664d03;">
+                        Đổi mật khẩu ngay
+                    </a>
+                </div>
+
+                <script>
+                    (() => {
+                        const dueAt = @(account.PasswordChangedAt.HasValue
+                            ? new DateTimeOffset(DateTime.SpecifyKind(
+                                account.PasswordChangedAt.Value,
+                                DateTimeKind.Utc)).ToUnixTimeMilliseconds() + 86400000
+                            : 0L);
+
+                        function checkPasswordReminder() {
+                            const box = document.getElementById("password-reminder");
+                            if (box && Date.now() >= dueAt)
+                                box.hidden = false;
+                        }
+
+                        checkPasswordReminder();
+                        setInterval(checkPasswordReminder, 1000);
+                    })();
+                </script>
+            }
+        }
+
         @RenderBody()
+
     </main>
     
     @await RenderSectionAsync("Scripts", required: false)
