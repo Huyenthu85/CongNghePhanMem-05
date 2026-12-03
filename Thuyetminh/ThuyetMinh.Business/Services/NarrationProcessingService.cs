@@ -81,7 +81,7 @@ public class NarrationProcessingService
         var webRoot = Path.GetFullPath(_webRoot);
 
         var audioDirectory = Path.Combine(
-            webRoot, "audio", "generated");
+            webRoot, "audio", "folder2");
 
         Directory.CreateDirectory(audioDirectory);
 
@@ -317,7 +317,7 @@ public class NarrationProcessingService
                 }
 
                 audio.FilePath =
-                    $"/audio/generated/{fileName}";
+                    $"/audio/folder2/{fileName}";
 
                 audio.DurationSeconds =
                     generated.DurationSeconds;
